@@ -23,7 +23,16 @@
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+StarCi Shop backend — NestJS với kiến trúc 3 tầng.
+
+```
+src/
+  http/        # controller — chỉ map HTTP ↔ service
+  domain/      # service   — quy tắc nghiệp vụ, không biết HTTP hay SQL
+  data/        # repository — chỉ chạm DB
+```
+
+Mũi tên phụ thuộc: **http → domain → data**, không bao giờ ngược lại.
 
 ## Project setup
 
@@ -44,6 +53,13 @@ $ npm run start:dev
 $ npm run start:prod
 ```
 
+## Biến môi trường
+
+| Tên         | Mặc định | Mô tả                        |
+|-------------|----------|------------------------------|
+| `PORT`      | `3000`   | Cổng HTTP lắng nghe           |
+| `LOG_LEVEL` | _(tắt)_  | Đặt `debug` để bật debug log  |
+
 ## Health check — smoke test
 
 After starting the server, verify the liveness endpoint:
@@ -51,16 +67,13 @@ After starting the server, verify the liveness endpoint:
 ```
 $ curl -i http://localhost:3000/health
 HTTP/1.1 200 OK
-X-Powered-By: Express
+x-request-id: cb6ae14b-01d9-48a6-8b2e-7efe2b270408
 Content-Type: application/json; charset=utf-8
-Content-Length: 15
-ETag: W/"f-VaSQ4oDUiZblZNAEkkN+sX+q3Sg"
-Date: Sun, 05 Jul 2026 13:59:24 GMT
-Connection: keep-alive
-Keep-Alive: timeout=5
 
 {"status":"ok"}
 ```
+
+Mỗi request tự động nhận `x-request-id` (UUID v4). Nếu client gửi kèm header `X-Request-Id`, server echo lại giá trị đó.
 
 Use `PORT=<n>` to override the default port 3000:
 
